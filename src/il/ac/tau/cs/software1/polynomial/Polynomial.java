@@ -65,7 +65,17 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if(coeffs.length>n){
+			coeffs[n]=c;
+		}else{
+			double[] bigger = new double[n+5];
+			for(int i=0;i<coeffs.length;i++){
+				bigger[i]=coeffs[i];
+			}
+			bigger[n]=c;
+			this.coeffs = bigger;
+		}
+		
 	}
 
 	/*
@@ -74,8 +84,13 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int m = Math.max(this.getDegree(), polynomial.getDegree());
+		double[] result = new double[m+1];
+		for (int i=0; i<m+1; i++){
+			result[i]=this.getCoefficient(i)+polynomial.getCoefficient(i);
+		}
+			
+		return new Polynomial(result);
 	}
 
 	/*
@@ -84,8 +99,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] result = new double[this.coeffs.length];
+		for (int i=0; i<this.coeffs.length;i++){
+			result[i]=a*this.coeffs[i];
+		}
+		return new Polynomial(result);
 	}
 
 	/*
